@@ -1,0 +1,327 @@
+/* Overlay */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(15, 23, 42, 0.6);
+  backdrop-filter: blur(4px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+.board-modal {
+  width: 600px;
+  max-width: 95%;
+  border-radius: 16px;
+  padding: 20px;
+  animation: fadeIn 0.2s ease;
+}
+
+.board-card.active {
+  outline: 3px solid #36176c;
+  transform: scale(1.05);
+}
+
+/* LIGHT MODE */
+body.light .board-modal {
+  background: #ffffff;
+  color: #111827;
+}
+
+/* DARK MODE */
+body.dark .board-modal {
+  background: #111827;
+  color: white;
+}
+
+/* LIGHT MODE inputs */
+body.light .board-search,
+body.light .board-input {
+  background: #f3f4f6;
+  color: #111827;
+}
+
+/* DARK MODE inputs */
+body.dark .board-search,
+body.dark .board-input {
+  background: #1f2937;
+  color: white;
+}
+body.light .create-confirm {
+  background: #4f46e5;
+  color: white;
+}
+
+body.dark .create-confirm {
+  background: #6366f1;
+}
+
+/* Header */
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+/* Search */
+.board-search {
+  width: 100%;
+  padding: 10px;
+  border-radius: 8px;
+  border: none;
+  margin-bottom: 16px;
+  outline: none;
+  background: #1f2937;
+  color: white;
+}
+
+/* Create Panel */
+.create-board-panel {
+  margin-bottom: 16px;
+  background: #1f2937;
+  padding: 12px;
+  border-radius: 10px;
+}
+
+.board-input {
+  width: 100%;
+  padding: 8px;
+  margin-bottom: 10px;
+  border-radius: 6px;
+  border: none;
+  outline: none;
+}
+
+/* Color Picker */
+.color-picker {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.color-circle {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: 0.2s;
+}
+
+.color-circle:hover {
+  transform: scale(1.1);
+}
+
+.color-circle.selected {
+  outline: 3px solid white;
+}
+
+/* Button */
+.create-confirm {
+  width: 100%;
+  padding: 8px;
+  border: none;
+  border-radius: 6px;
+  background: #4f46e5;
+  color: white;
+  cursor: pointer;
+}
+
+/* Grid */
+.board-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 14px;
+}
+
+/* Board Card */
+.board-card {
+  height: 90px;
+  border-radius: 12px;
+  display: flex;
+  align-items: flex-end;
+  padding: 10px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  color: white;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Overlay effect */
+.board-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.2), transparent);
+}
+
+.board-card:hover {
+  transform: scale(1.05);
+  filter: brightness(1.1);
+}
+
+.board-card.active {
+  box-shadow: 0 0 0 3px white;
+  transform: scale(1.05);
+}
+
+.board-title {
+  position: relative;
+  z-index: 2;
+  font-size: 14px;
+}
+
+/* Create Card */
+.create-card {
+  background: #1f2937;
+  justify-content: center;
+  align-items: center;
+  font-weight: 500;
+  border: 2px dashed #374151;
+}
+
+.create-card:hover {
+  background: #374151;
+}
+
+.board-actions {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  display: flex;
+  gap: 4px;
+  z-index: 3;
+}
+
+.board-actions {
+  opacity: 0;
+  transition: 0.2s;
+}
+
+.board-card:hover .board-actions {
+  opacity: 1;
+}
+
+.board-actions button {
+  background: rgba(0, 0, 0, 0.4);
+  border: none;
+  color: white;
+  cursor: pointer;
+  border-radius: 4px;
+  padding: 2px 6px;
+  font-size: 12px;
+}
+.edit-picker {
+  position: absolute;
+  bottom: 8px;
+  left: 8px;
+  display: flex;
+  gap: 6px;
+  background: rgba(0, 0, 0, 0.6);
+  padding: 6px;
+  border-radius: 8px;
+  z-index: 10;
+}
+/* ------------------------------- */
+.color-popover-overlay {
+  position: fixed;
+  inset: 0;
+  background: transparent;
+  z-index: 2000;
+}
+
+.color-popover {
+  position: absolute;
+  top: 35px;
+  right: 10px;
+  background: #111827;
+  padding: 10px;
+  border-radius: 12px;
+  display: flex;
+  gap: 8px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+  z-index: 3000;
+}
+
+body.light .color-popover {
+  background: white;
+}
+
+.color-circle.big {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.color-circle.big:hover {
+  transform: scale(1.2);
+}
+
+/* Button container (optional but recommended) */
+.confirm-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+/* Base button style */
+.confirm-btn {
+  padding: 8px 14px;
+  border-radius: 6px;
+  border: none;
+  cursor: pointer;
+  font-size: 14px;
+  transition: all 0.2s ease;
+}
+
+/* Cancel button */
+.confirm-cancel {
+  background: #e5e7eb;
+  color: #111827;
+}
+
+.confirm-cancel:hover {
+  background: #d1d5db;
+}
+
+/* Delete button */
+.confirm-delete {
+  background: #ef4444;
+  color: white;
+}
+
+.confirm-delete:hover {
+  background: #dc2626;
+}
+
+/* Dark mode support */
+body.dark .confirm-cancel {
+  background: #374151;
+  color: #f9fafb;
+}
+
+body.dark .confirm-cancel:hover {
+  background: #4b5563;
+}
+/* ---------------------------- */
+/* Animation */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}

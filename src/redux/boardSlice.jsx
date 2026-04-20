@@ -7,30 +7,33 @@ const initialState = {
       name: "Default Board",
       tasks: {
         task1: { id: "task1", content: "Create project structure" },
-        task2: { id: "task2", content: "Implement drag and drop" }
+        task2: { id: "task2", content: "Implement drag and drop" },
       },
       columns: {
         todo: {
           id: "todo",
           title: "Todo",
-          taskIds: ["task1"]
+          color: "#4f46e5",
+          taskIds: ["task1"],
         },
         progress: {
           id: "progress",
           title: "In Progress",
-          taskIds: ["task2"]
+          color: "#4f46e5",
+          taskIds: ["task2"],
         },
         done: {
           id: "done",
           title: "Done",
-          taskIds: []
-        }
+          color: "#4f46e5",
+          taskIds: [],
+        },
       },
       columnOrder: ["todo", "progress", "done"],
-      searchQuery: ""
-    }
+      searchQuery: "",
+    },
   },
-  activeBoardId: "board1"
+  activeBoardId: "board1",
 };
 
 const boardSlice = createSlice({
@@ -44,23 +47,42 @@ const boardSlice = createSlice({
 
     // 🔹 ADD BOARD
     addBoard: (state, action) => {
-      const { id, name } = action.payload;
+      const { id, name, color } = action.payload;
 
       state.boards[id] = {
         id,
         name,
+        color,
         tasks: {},
         columns: {
           todo: { id: "todo", title: "Todo", taskIds: [] },
           progress: { id: "progress", title: "In Progress", taskIds: [] },
-          done: { id: "done", title: "Done", taskIds: [] }
+          done: { id: "done", title: "Done", taskIds: [] },
         },
         columnOrder: ["todo", "progress", "done"],
-        searchQuery: ""
+        searchQuery: "",
       };
 
       state.activeBoardId = id;
     },
+
+    //Rename-Board
+
+    renameBoard: (state, action) => {
+      const { id, name } = action.payload;
+      if (state.boards[id]) {
+        state.boards[id].name = name;
+      }
+      console.log("rename payload:", action.payload);
+    },
+
+    // //Update-Board
+    // updateBoardColor: (state, action) => {
+    //   const { id, color } = action.payload;
+    //   if (state.boards[id]) {
+    //     state.boards[id].color = color;
+    //   }
+    // },
 
     // 🔹 DELETE BOARD
     deleteBoard: (state, action) => {
@@ -117,8 +139,9 @@ const boardSlice = createSlice({
       const board = state.boards[state.activeBoardId];
       const { columnId, taskId } = action.payload;
 
-      board.columns[columnId].taskIds =
-        board.columns[columnId].taskIds.filter((id) => id !== taskId);
+      board.columns[columnId].taskIds = board.columns[columnId].taskIds.filter(
+        (id) => id !== taskId,
+      );
 
       delete board.tasks[taskId];
     },
@@ -136,15 +159,25 @@ const boardSlice = createSlice({
     // 🔹 ADD COLUMN
     addColumn: (state, action) => {
       const board = state.boards[state.activeBoardId];
-      const { columnId, title } = action.payload;
+      const { columnId, title, color } = action.payload;
 
       board.columns[columnId] = {
         id: columnId,
         title,
-        taskIds: []
+        color: color || "#7c3aed",
+        taskIds: [],
       };
 
       board.columnOrder.push(columnId);
+    },
+
+    updateColumnColor: (state, action) => {
+      const board = state.boards[state.activeBoardId];
+      const { columnId, color } = action.payload;
+
+      if (board.columns[columnId]) {
+        board.columns[columnId].color = color;
+      }
     },
 
     // 🔹 DELETE COLUMN
@@ -160,9 +193,7 @@ const boardSlice = createSlice({
 
       delete board.columns[columnId];
 
-      board.columnOrder = board.columnOrder.filter(
-        (id) => id !== columnId
-      );
+      board.columnOrder = board.columnOrder.filter((id) => id !== columnId);
     },
 
     // 🔹 RENAME COLUMN
@@ -179,8 +210,8 @@ const boardSlice = createSlice({
     reorderColumns: (state, action) => {
       const board = state.boards[state.activeBoardId];
       board.columnOrder = action.payload;
-    }
-  }
+    },
+  },
 });
 
 export const {
@@ -195,7 +226,10 @@ export const {
   addColumn,
   deleteColumn,
   renameColumn,
-  reorderColumns
+  reorderColumns,
+  renameBoard,
+  updateBoardColor,
+  updateColumnColor,
 } = boardSlice.actions;
 
 export default boardSlice.reducer;

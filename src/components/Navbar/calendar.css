@@ -1,38 +1,54 @@
-/* OVERLAY */
+/* Overlay */
 .calendar-overlay {
   position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background: rgba(0,0,0,0.4);
-
+  inset: 0;
+  background: rgba(0,0,0,0.6);
   display: flex;
   justify-content: center;
   align-items: center;
-
   z-index: 1000;
 }
 
-/* MODAL */
+/* Modal */
 .calendar-modal {
-  background: white;
-  padding: 20px;
+  width: 350px;
+  background: #111827;
+  color: white;
   border-radius: 12px;
-  width: 320px;
-
-  box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+  padding: 16px;
 }
 
-/* HEADER */
+/* Header */
 .calendar-header {
   display: flex;
   justify-content: space-between;
   margin-bottom: 10px;
 }
 
-/* DARK MODE SUPPORT */
-body.dark .calendar-modal {
-  background: #2c2c2c;
+/* React Calendar override */
+.custom-calendar {
+  width: 100%;
+  border: none;
+  background: transparent;
   color: white;
+}
+
+/* Today highlight */
+.react-calendar__tile--now {
+  background: #7c3aed !important;
+  color: white !important;
+  border-radius: 6px;
+}
+
+/* Selected date */
+.react-calendar__tile--active {
+  background: #4f46e5 !important;
+  color: white !important;
+  border-radius: 6px;
+}
+
+/* Hover */
+.react-calendar__tile:hover {
+  background: #374151 !important;
+  border-radius: 6px;
 }

@@ -1,19 +1,18 @@
 import React, { useEffect, useState } from "react";
 import { FiSearch } from "react-icons/fi";
 import CalendarModal from "./CalendarModal";
-import { useDispatch, useSelector } from "react-redux";
-import {
-  setSearchQuery,
-  setActiveBoard,
-  addBoard,
-} from "../../redux/boardSlice";
-import { v4 as uuid } from "uuid";
+import { useDispatch } from "react-redux";
+import BoardSwitcherModal from "../BoardSwitcher/BoardSwitcherModal";
+import { setSearchQuery } from "../../redux/boardSlice";
 import "./navbar.css";
 
-function Navbar() {
+function Navbar({ setRightPanel }) {
   const [theme, setTheme] = useState(localStorage.getItem("theme") || "light");
   const [showCalendar, setShowCalendar] = useState(false);
-  const { boards, activeBoardId } = useSelector((state) => state.board || {});
+  // const { boards, activeBoardId } = useSelector((state) => state.board || {});
+
+  //board switcher
+  const [showBoardModal, setShowBoardModal] = useState(false);
 
   const dispatch = useDispatch();
 
@@ -34,30 +33,6 @@ function Navbar() {
         {/* 🔹 Left: Logo */}
         <div className="logo">Task-Manager</div>
 
-        <select
-          value={activeBoardId || ""}
-          onChange={(e) => dispatch(setActiveBoard(e.target.value))}
-        >
-          {Object.values(boards || {}).map((b) => (
-            <option key={b.id} value={b.id}>
-              {b.name}
-            </option>
-          ))}
-        </select>
-
-        <button
-          onClick={() =>
-            dispatch(
-              addBoard({
-                id: uuid(),
-                name: "New Board",
-              }),
-            )
-          }
-        >
-          + Board
-        </button>
-
         {/* 🔹 Center: Search */}
         <div className="search-container">
           <div className="search-box">
@@ -76,16 +51,31 @@ function Navbar() {
         {/* 🔹 Right: Actions */}
         <div className="nav-actions">
           {/* Create Button */}
-          <button className="create-btn">+ Create</button>
+          <button
+            className="create-btn"
+            onClick={() => {
+              setShowBoardModal(true);
+            }}
+          >
+            + Create
+          </button>
           {/* Switch Button */}
-          <button className="create-btn">Switch boards</button>
+          {/* <button className="create-btn">Switch boards</button> */}
+
+          <button
+            className="create-btn"
+            onClick={() => setShowBoardModal(true)}
+          >
+            Switch Boards
+          </button>
+
           {/* 📅 Calendar Button */}
-          <button className="theme-btn" onClick={() => setShowCalendar(true)}>
+          <button className="theme-btn" onClick={() => setRightPanel("calendar")}>
             📅
           </button>
 
           {/* Notification Button */}
-          <button className="theme-btn">🔔</button>
+          <button className="theme-btn" onClick={() => setRightPanel("notifications")}>🔔</button>
 
           {/* ✅ WORKING THEME TOGGLE */}
           <button className="theme-btn" onClick={toggleTheme}>
@@ -98,6 +88,12 @@ function Navbar() {
       </div>
 
       {showCalendar && <CalendarModal onClose={() => setShowCalendar(false)} />}
+      {showBoardModal && (
+        <BoardSwitcherModal
+          onClose={() => setShowBoardModal(false)}
+          openCreate={true}
+        />
+      )}
     </>
   );
 }

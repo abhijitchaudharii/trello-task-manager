@@ -4,13 +4,11 @@ import "react-calendar/dist/Calendar.css";
 import "./calendar.css";
 
 function CalendarModal({ onClose }) {
-
   const [date, setDate] = useState(new Date());
 
   return (
-    <div className="calendar-overlay">
-
-      <div className="calendar-modal">
+    <div className="calendar-overlay" onClick={onClose}>
+      <div className="calendar-modal" onClick={(e) => e.stopPropagation()}>
 
         {/* Header */}
         <div className="calendar-header">
@@ -22,10 +20,9 @@ function CalendarModal({ onClose }) {
         <Calendar
           onChange={setDate}
           value={date}
+          className="custom-calendar"
         />
-
       </div>
-
     </div>
   );
 }
